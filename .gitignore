@@ -1,0 +1,21 @@
+# --- Python Internals ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Virtual Environments ---
+venv/
+env/
+.env
+
+# --- Data & Artifacts ---
+# Users should run the code to generate these, not download them from Git
+data/
+
+# --- IDE Settings ---
+.vscode/
+.idea/
+
+# --- OS Junk ---
+.DS_Store
+Thumbs.db
