@@ -55,9 +55,10 @@ The engine generates a **Risk/Return Chart** that validates the optimizer agains
 
 The chart below demonstrates the system's ability to find the mathematical limit of risk efficiency.
 
-- **Blue Cloud:** 10,000 random portfolios representing the Feasible Region.
+- **Blue/Green Cloud:** 10,000 random portfolios representing the Feasible Region.
 - **Black Dashed Line:** The calculated **Mean-Variance Optimal Boundary** or the **Efficient Frontier**.
 - **Gold Star:** The **Tangency Portfolio** (Maximum Sharpe Ratio), found via Gradient Ascent.
+- **Stocks Input:** 'AAPL', 'NVDA', 'JPM', 'JNJ', 'XOM', 'GLD', 'TLT', 'IEF'
 
 ![Efficient Frontier chart](/reports/final_chart.png)
 
