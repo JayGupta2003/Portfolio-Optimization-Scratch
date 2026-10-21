@@ -51,6 +51,19 @@ $$\text{Cost} = w^T \Sigma w + \lambda (w^T \mu - R_{target})^2$$
 
 The engine generates a **Risk/Return Chart** that validates the optimizer against a Monte Carlo simulation of the feasible region.
 
+### Verified Results (data from 2020-01-01, 1,491 trading days)
+
+| Check | Result |
+| --- | --- |
+| Custom covariance vs `pandas.DataFrame.cov()` | Absolute difference **1.4e-17** (matches) |
+| Custom optimizer vs SciPy SLSQP (8 large-cap stocks) | Sharpe **1.3510** vs **1.3543** (difference 0.003) |
+| Best of 10,000 random portfolios (same universe) | Sharpe **1.3183**, below the optimizer's 1.3510 |
+| Max-Sharpe portfolio on the 8-asset multi-asset universe | Sharpe **1.59** |
+
+Tangency allocation for the multi-asset universe (AAPL, NVDA, JPM, JNJ, XOM, GLD, TLT, IEF): NVDA 53.3%, GLD 24.2%, JNJ 13.5%, IEF 5.2%, XOM 3.9%. All other assets are driven to zero weight.
+
+These are in-sample figures (the weights are fit on the same history they are evaluated on), with a 2% risk-free rate assumed in the verification notebook.
+
 ### 1\. The Efficient Frontier
 
 The chart below demonstrates the system's ability to find the mathematical limit of risk efficiency.
@@ -83,7 +96,7 @@ Portfolio-Optimization/
 │
 ├── notebooks/
 │   ├── verify.ipynb        # Checking my maths vs pre-defined functions
-│   └── final_report.ipynb  # Full Analysis & Visualization Dashboard
+│   └── main.ipynb          # Full Analysis & Visualization Dashboard
 │
 ├── reports/
 |   ├── final_chart.png
